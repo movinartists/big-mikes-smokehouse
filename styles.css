@@ -43,26 +43,31 @@ body:not(.intro-on) .nav-title,body.logo-docked .nav-title{opacity:1}
 .btn-gold{color:#1a1208;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#a37e3c)}
 .btn-ghost{color:var(--gold2);border-color:rgba(217,178,106,.55);background:rgba(0,0,0,.35)}
 
-/* INTRO */
-.intro{position:relative;height:150vh;height:150svh}
+/* INTRO (flames engulf the logo, scroll burns them away, then logo shrinks toward nav) */
+.intro{position:relative;height:230vh;height:230svh}
 .intro-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;
   background:radial-gradient(ellipse at 50% 85%,#3a1408 0%,#160a06 45%,var(--black) 75%)}
 .intro-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--nav-h) + .5rem) 1rem 1.5rem;width:100%}
-.hero-logo{width:min(78vw,46vh,430px);height:auto;filter:drop-shadow(0 0 30px rgba(255,106,31,.35)) drop-shadow(0 10px 30px #000);
-  transform:translateY(calc(var(--p,0) * -4vh)) scale(calc(1 - var(--p,0) * .28));transform-origin:50% 0;will-change:transform}
+.logo-wrap{position:relative;width:min(78vw,46vh,430px);aspect-ratio:1/1;
+  transform:translateY(calc(var(--s,0) * -4vh)) scale(calc(1 - var(--s,0) * .28));transform-origin:50% 0;will-change:transform}
+.hero-logo{width:100%;height:100%;position:relative;z-index:1;
+  filter:drop-shadow(0 0 30px rgba(255,106,31,.35)) drop-shadow(0 10px 30px #000) brightness(calc(.42 + .58 * var(--r,0))) saturate(calc(.8 + .2 * var(--r,0)))}
+.fire-wall{position:absolute;left:-20%;top:-30%;width:140%;height:156%;z-index:2;pointer-events:none}
 .hero-copy{margin-top:.3rem;max-width:640px;transform:translateY(calc((1 - var(--p,0)) * 10px))}
 .eyebrow{margin:0 0 .2rem;font:700 .82rem/1.2 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--ember2)}
 .hero-title{margin:0;font:400 clamp(2.1rem,9vw,4.2rem)/1 var(--display);color:var(--gold2);text-shadow:0 2px 0 #3b2410,0 0 24px rgba(255,106,31,.35)}
 .hero-sub{margin:.5rem auto .9rem;color:var(--muted);font-size:1rem;max-width:34ch}
 .cta-row{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
 .cta-row .btn{flex:1 1 140px;max-width:220px}
-.skip-intro{position:absolute;z-index:4;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);color:var(--cream);border:1px solid rgba(239,227,204,.35);border-radius:999px;padding:.5rem .9rem;font:500 .85rem/1 var(--label);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.scroll-cue{position:absolute;z-index:4;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));transform:translateX(-50%);font:500 .7rem/1 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--p,0) * 3)}
+.skip-intro{position:absolute;z-index:6;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);color:var(--cream);border:1px solid rgba(239,227,204,.35);border-radius:999px;padding:.5rem .9rem;font:500 .85rem/1 var(--label);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.scroll-cue{position:absolute;z-index:6;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));transform:translateX(-50%);font:500 .7rem/1 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--p,0) * 4);text-shadow:0 1px 4px #000}
 .scroll-cue::after{content:"";display:block;width:1px;height:22px;margin:.4rem auto 0;background:linear-gradient(var(--gold),transparent);animation:cue 1.6s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.embers{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-/* flames flare up with scroll */
-.flames{position:absolute;left:0;right:0;bottom:-6vh;height:55vh;z-index:1;pointer-events:none;filter:blur(14px) saturate(1.2);opacity:calc(.5 + var(--p,0) * .3);transform:scaleY(calc(.7 + var(--p,0) * .45));transform-origin:bottom}
+.embers{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+/* background fire rising from the floor: tall and licking up over the logo at the start, settling to a low bed once revealed */
+.flames{position:absolute;left:0;right:0;bottom:-6vh;height:78vh;z-index:1;pointer-events:none;filter:blur(14px) saturate(1.2);
+  opacity:calc(.9 - var(--r,0) * .3 + var(--s,0) * .15);
+  transform:scaleY(calc(1 - var(--r,0) * .38));transform-origin:bottom}
 .flames i{position:absolute;bottom:0;width:38%;height:100%;border-radius:50% 50% 20% 20%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 100%,#fff3b0 0%,#ffb13b 18%,#ff5a14 42%,rgba(160,20,5,.6) 65%,transparent 75%);mix-blend-mode:screen;animation:flick 1.4s ease-in-out infinite alternate}
 .flames i:nth-child(1){left:-6%;height:70%;animation-duration:1.7s}
 .flames i:nth-child(2){left:16%;height:90%;animation-duration:1.2s}
@@ -70,9 +75,9 @@ body:not(.intro-on) .nav-title,body.logo-docked .nav-title{opacity:1}
 .flames i:nth-child(4){left:48%;height:85%;animation-duration:1.3s}
 .flames i:nth-child(5){left:68%;height:72%;animation-duration:1.8s}
 @keyframes flick{0%{transform:scale(1,1) translateY(0)}50%{transform:scale(1.08,.92) translateY(2%)}100%{transform:scale(.94,1.1) translateY(-3%)}}
-/* smoke */
-.smoke{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:calc(.8 - var(--p,0) * .3)}
-.smoke span{position:absolute;bottom:-30%;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(150,135,120,.18),rgba(90,80,70,.06) 45%,transparent 65%);filter:blur(20px);animation:rise 14s linear infinite}
+/* smoke: thick at the start, thinning as the fire burns down */
+.smoke{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:calc(.95 - var(--r,0) * .45)}
+.smoke span{position:absolute;bottom:-30%;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(150,135,120,.2),rgba(90,80,70,.07) 45%,transparent 65%);filter:blur(20px);animation:rise 14s linear infinite}
 .smoke span:nth-child(1){left:-30%;animation-delay:0s}
 .smoke span:nth-child(2){left:20%;animation-delay:-4s;animation-duration:17s}
 .smoke span:nth-child(3){left:50%;animation-delay:-8s}
@@ -199,9 +204,13 @@ body.past-intro .fab-order{display:block}
   .intro{height:auto}
   .intro-stage{position:relative;height:auto;min-height:100svh}
   .smoke span,.flames i,.scroll-cue::after{animation:none}
-  .embers,.scroll-cue,.skip-intro{display:none}
-  .hero-logo,.hero-copy{transform:none;opacity:1}
+  .embers,.scroll-cue,.skip-intro,.fire-wall{display:none}
+  .hero-logo,.hero-copy,.logo-wrap{transform:none;opacity:1;filter:drop-shadow(0 0 34px rgba(255,140,50,.55)) drop-shadow(0 10px 30px #000)}
+  .flames{transform:scaleY(.62);opacity:.7}
+  .smoke{opacity:.5}
 }
 body.no-intro .intro{height:auto}
 body.no-intro .intro-stage{position:relative;height:auto;min-height:100svh}
-body.no-intro .skip-intro,body.no-intro .scroll-cue{display:none}
+body.no-intro .skip-intro,body.no-intro .scroll-cue,body.no-intro .fire-wall{display:none}
+body.no-intro .logo-wrap{transform:none}
+body.no-intro .hero-logo{filter:drop-shadow(0 0 34px rgba(255,140,50,.55)) drop-shadow(0 10px 30px #000)}

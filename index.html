@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/logo-560.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Big Mike's Smokehouse","description":"Real Southern BBQ from South Carolina native Owner & Chief Pitmaster \"Big\" Mike. Pork, ribs, chicken and brisket slow-smoked over 100% real hickory, now served inside Contenders Entertainment & Lounge in East Providence, RI.","url":"https://movinartists.github.io/big-mikes-smokehouse/","image":"https://movinartists.github.io/big-mikes-smokehouse/assets/og-image.jpg","logo":"https://movinartists.github.io/big-mikes-smokehouse/assets/logo-560.png","servesCuisine":["Barbecue","Southern"],"telephone":"+1-401-661-1002","email":"bmsmokehouse@gmail.com","address":{"@type":"PostalAddress","streetAddress":"535 N Broadway","addressLocality":"East Providence","addressRegion":"RI","postalCode":"02914","addressCountry":"US"},"containedInPlace":{"@type":"BarOrPub","name":"Contenders Entertainment & Lounge","telephone":"+1-401-434-9742","address":{"@type":"PostalAddress","streetAddress":"535 N Broadway","addressLocality":"East Providence","addressRegion":"RI","postalCode":"02914","addressCountry":"US"}},"sameAs":["https://www.facebook.com/share/1AKi62bTFc/","https://www.instagram.com/big_mikessmokehouse"]}</script>
 </head>
 <body class="intro-on">
@@ -56,7 +56,10 @@
     <canvas class="embers" aria-hidden="true"></canvas>
     <div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="intro-content">
-      <img class="hero-logo" src="assets/logo-560.png" width="560" height="560" alt="Big Mike's Smokehouse, Contenders Entertainment &amp; Lounge logo with flames, fork and spatula">
+      <div class="logo-wrap">
+        <img class="hero-logo" src="assets/logo-560.png" width="560" height="560" alt="Big Mike's Smokehouse, Contenders Entertainment &amp; Lounge logo with flames, fork and spatula">
+        <canvas class="fire-wall" aria-hidden="true"></canvas>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow">Real Southern BBQ &bull; Now inside Contenders</p>
         <h1 class="hero-title">Smoke Don't Lie.</h1>
@@ -345,6 +348,6 @@
 </footer>
 
 <a class="fab-order" href="#order" aria-label="Order now">Order</a>
-<script src="main.js" defer></script>
+<script src="main.js?v=2" defer></script>
 </body>
 </html>
