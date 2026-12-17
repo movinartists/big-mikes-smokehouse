@@ -1,0 +1,39 @@
+name: Decode binary assets & sync Pages branch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode base64-encoded binaries (_b64/**/*.b64 -> original path)
+        run: |
+          shopt -s globstar nullglob
+          files=(_b64/**/*.b64)
+          if [ ${#files[@]} -gt 0 ]; then
+            for f in "${files[@]}"; do
+              out="${f#_b64/}"; out="${out%.b64}"
+              mkdir -p "$(dirname "$out")"
+              base64 -d "$f" > "$out"
+              echo "decoded $out ($(stat -c%s "$out") bytes)"
+            done
+            git rm -rq _b64
+            git add -A
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Decode binary assets (logo, icons, OG image)"
+            git push origin HEAD:main
+          fi
+      - name: Sync gh-pages with main (only if gh-pages exists)
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git push --force origin HEAD:gh-pages
+          else
+            echo "gh-pages branch not created yet; skipping"
+          fi
